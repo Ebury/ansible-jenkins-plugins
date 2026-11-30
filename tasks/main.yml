@@ -95,6 +95,11 @@
   notify:
     - wcm_io_devops.jenkins_service restart
   register: _jenkins_plugins_install_result
+  # updates.jenkins.io redirects every download to a random mirror, and some of them time out or are unreachable:
+  # retry each plugin instead of failing the whole run
+  until: _jenkins_plugins_install_result is succeeded
+  retries: "{{ jenkins_plugins_install_retries }}"
+  delay: "{{ jenkins_plugins_install_retry_delay }}"
 
 - name: Uninstall Jenkins plugins.
   uri:

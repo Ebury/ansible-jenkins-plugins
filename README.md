@@ -75,6 +75,12 @@ Maximum seconds since the last jenkins plugin update check.
 
 Timeout for jenkins update operation.
 
+    jenkins_plugins_install_retries: 3
+    jenkins_plugins_install_retry_delay: 10
+
+Attempts and seconds between them for each plugin download that fails, e.g.
+when the mirror `updates.jenkins.io` redirects to times out.
+
     jenkins_plugins_updates_base_url: https://updates.jenkins.io
 
 Base URL to jenkins update site.

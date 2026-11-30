@@ -40,6 +40,10 @@ jenkins_plugins_updates_expiration: 86400
 # Timeout for jenkins update operation
 jenkins_plugins_updates_timeout: 60
 
+# Attempts and seconds between them for each plugin download that fails (e.g. a mirror that times out)
+jenkins_plugins_install_retries: 3
+jenkins_plugins_install_retry_delay: 10
+
 # Base URL to jenkins update site
 jenkins_plugins_updates_base_url: https://updates.jenkins.io
 
